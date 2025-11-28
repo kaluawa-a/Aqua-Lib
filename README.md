@@ -4,7 +4,7 @@
 
 An aquarium-themed manga library to read and enjoy!
 
-**👉 Live Site:** https://your-live-site-url.com 
+**👉 Live Site:** your-live-site-url.com 
 
 ## Resources 🔗
 
