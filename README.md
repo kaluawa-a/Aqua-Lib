@@ -4,7 +4,7 @@
 
 An aquarium-themed manga library to read and enjoy!
 
-**👉 Live Site:** your-live-site-url.com 
+**👉 Live Site:** [Aqua-Lib](https://kaluawa-a.github.io/Aqua-Lib/)
 
 ## Resources 🔗
 
