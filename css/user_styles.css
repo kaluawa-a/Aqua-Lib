@@ -1,0 +1,119 @@
+body {
+  margin: 0;
+  padding: 40px 20px;
+  background: linear-gradient(180deg, #001219 0%, #002233 100%);
+  color: #94d2bd;
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+h1 {
+  color: #e9d8a6;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  text-shadow: 0 0 20px rgba(148, 210, 189, 0.3);
+  margin-bottom: 40px;
+}
+
+/* Grid Alignment */
+#select {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  max-width: 1200px;
+  width: 100%;
+}
+
+/* Character Card */
+.character {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 240px;
+  padding: 30px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  border-radius: 40px;
+  border: 2px solid rgba(148, 210, 189, 0.1);
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+  overflow: hidden;
+}
+
+.character:hover {
+  transform: translateY(-10px);
+  background: rgba(148, 210, 189, 0.05);
+  border-color: rgba(148, 210, 189, 0.4);
+}
+
+/* Selection Feedback */
+.character.selected {
+  background: rgba(148, 210, 189, 0.2);
+  border-color: #94d2bd;
+  box-shadow: 0 0 40px rgba(148, 210, 189, 0.4),
+    inset 0 0 20px rgba(148, 210, 189, 0.2);
+  transform: scale(1.05) translateY(-10px);
+}
+
+/* Avatar Rendering */
+.avatar {
+  width: 200px;
+  height: 200px;
+  object-fit: contain;
+  image-rendering: pixelated; /* Sharp sprites */
+  filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.4));
+  transition: transform 0.4s ease;
+}
+
+.character.selected .avatar {
+  transform: scale(1.15);
+  filter: drop-shadow(0 0 15px #94d2bd);
+}
+
+.character p {
+  margin-top: 20px;
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: #e9d8a6;
+  text-transform: capitalize;
+  letter-spacing: 1px;
+}
+
+/* Premium Start Button */
+.start-btn {
+  display: block;
+  margin: 60px auto;
+  padding: 20px 80px;
+  font-size: 1.5rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  font-weight: 900;
+  color: #001219;
+  background: linear-gradient(135deg, #94d2bd 0%, #0a9396 50%, #005f73 100%);
+  border: 2px solid rgba(233, 216, 166, 0.5);
+  border-radius: 100px;
+  cursor: pointer;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+  transition: all 0.3s ease;
+}
+
+.start-btn:hover {
+  color: #e9d8a6;
+  transform: translateY(-5px);
+  box-shadow: 0 0 40px rgba(148, 210, 189, 0.7);
+}
+
+.start-btn:active {
+  transform: scale(0.96);
+}
+
+/* Hide the native hidden inputs but they are still there for the form */
+input[type="hidden"] {
+  display: none;
+}

@@ -1,6 +1,396 @@
-#landingTitle {
-  font-family: "Trebuchet MS", "Lucida Sans Unicode", "Lucida Grande",
-    "Lucida Sans", Arial, sans-serif;
-  margin-top: 400px;
-  align-content: center;
+/* Water Theme Palette: 
+   Deep Sea: #001219, Wave: #005f73, Foam: #94d2bd, Pearl: #e9d8a6 
+*/
+
+body {
+  margin: 0;
+  padding: 20px;
+  background: linear-gradient(180deg, #001219 0%, #002233 100%);
+  color: #94d2bd;
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  min-height: 100vh;
+}
+
+/* Search Bar - "The Floating Surface" */
+#searchBar {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 40px;
+  background: rgba(0, 95, 115, 0.2);
+  padding: 15px;
+  border-radius: 50px; /* Bubble shape */
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(148, 210, 189, 0.2);
+}
+
+#mangaSearch {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid #005f73;
+  border-radius: 20px;
+  padding: 10px 20px;
+  color: #fff;
+  width: 300px;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+#mangaSearch:focus {
+  border-color: #94d2bd;
+  box-shadow: 0 0 15px rgba(148, 210, 189, 0.3);
+}
+
+#searchButton {
+  background: #005f73;
+  color: white;
+  border: none;
+  border-radius: 20px;
+  padding: 10px 25px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: transform 0.2s, background 0.3s;
+}
+
+#searchButton:hover {
+  background: #0a9396;
+  transform: translateY(-2px);
+}
+
+/* Manga Cards - "Sunlight through the Depths" */
+.card {
+  display: inline-block;
+  width: 180px;
+  margin: 15px;
+  background: rgba(10, 147, 150, 0.1);
+  border-radius: 15px;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  border: 1px solid rgba(148, 210, 189, 0.1);
+  text-align: center;
+  padding-bottom: 10px;
+  cursor: pointer;
+}
+
+.card:hover {
+  transform: scale(1.05) translateY(-10px);
+  box-shadow: 0 20px 30px rgba(0, 18, 25, 0.5);
+  border-color: #94d2bd;
+}
+
+.card img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-bottom: 2px solid #005f73;
+}
+
+.card strong {
+  display: block;
+  margin: 10px;
+  font-size: 0.9em;
+  color: #e9d8a6; /* Pearl/Sand color */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Sidebar - "Coral Reef Navigation" */
+.sidebar {
+  position: fixed;
+  right: 20px;
+  top: 100px;
+  background: rgba(0, 18, 25, 0.8);
+  padding: 20px;
+  border-radius: 20px;
+  border-left: 3px solid #0a9396;
+  backdrop-filter: blur(5px);
+}
+
+.sidebar div {
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.sidebar div:hover {
+  color: #ee9b00; /* Sunlight orange */
+}
+
+/* Popup - "Underwater Grotto" */
+.popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 18, 25, 0.95);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.popup-content {
+  /* Assuming you wrap your inner popup HTML in a div */
+  background: #001219;
+  border: 2px solid #94d2bd;
+  padding: 30px;
+  border-radius: 30px;
+  max-width: 600px;
+  max-height: 80vh;
+  overflow-y: auto;
+  position: relative;
+  box-shadow: 0 0 50px rgba(148, 210, 189, 0.2);
+}
+
+.popup img {
+  border-radius: 15px;
+  margin-bottom: 20px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+.popup strong {
+  display: block;
+  color: #94d2bd;
+  margin-bottom: 10px;
+}
+
+/* Scrollbar styling for a watery feel */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #001219;
+}
+::-webkit-scrollbar-thumb {
+  background: #005f73;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #0a9396;
+}
+/* Ripple Effect */
+.card {
+  position: relative; /* Required for ripple positioning */
+  overflow: hidden;
+}
+
+.ripple {
+  position: absolute;
+  background: rgba(148, 210, 189, 0.4); /* Foam color */
+  border-radius: 50%;
+  transform: scale(0);
+  animation: ripple-animation 0.6s linear;
+  width: 100px;
+  height: 100px;
+  margin-left: -50px;
+  margin-top: -50px;
+  left: 50%;
+  top: 50%;
+  pointer-events: none;
+}
+
+@keyframes ripple-animation {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+/* Sidebar - Submerged Panel */
+.sidebar {
+  position: fixed;
+  right: 0;
+  top: 0;
+  height: 100vh;
+  width: 200px;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 18, 25, 0.9),
+    rgba(0, 95, 115, 0.7)
+  );
+  backdrop-filter: blur(15px);
+  border-left: 2px solid #94d2bd;
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  box-shadow: -10px 0 30px rgba(0, 0, 0, 0.5);
+  z-index: 10;
+}
+
+.sidebar div {
+  color: #94d2bd;
+  font-weight: 600;
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+
+.sidebar div:hover {
+  background: rgba(148, 210, 189, 0.1);
+  color: #e9d8a6; /* Pearl glow */
+  transform: translateX(-5px);
+  text-shadow: 0 0 8px rgba(233, 216, 166, 0.5);
+}
+
+.sidebar img {
+  width: 24px;
+  height: 24px;
+  filter: drop-shadow(0 0 5px #94d2bd);
+}
+
+/* Responsive adjustment for main content */
+#mangaContainer {
+  margin-right: 220px; /* Make room for the sidebar */
+}
+/* The 'Exit' Animation */
+.popup-exit {
+  opacity: 0;
+  transform: scale(0.9); /* Shrinks slightly */
+  filter: blur(10px); /* Becomes 'watery' as it disappears */
+  transition: all 0.3s ease-in;
+}
+
+/* Style for your Close Button */
+.close {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 2rem;
+  color: #94d2bd; /* Foam color */
+  cursor: pointer;
+  background: none;
+  border: none;
+  transition: transform 0.2s;
+  z-index: 1001;
+}
+
+.close:hover {
+  transform: scale(1.2) rotate(90deg);
+  color: #ee9b00; /* Sunlight glow on hover */
+}
+/* 1. Make the Avatar Container and Image Bigger */
+.avatar {
+  width: 200px; /* Manually set much larger */
+  height: 200px; /* Keep it square */
+  object-fit: contain; /* Ensures the sprite isn't stretched */
+
+  /* CRITICAL: Keeps small sprites sharp when scaled up */
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+
+  filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.4));
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* 2. Update the Character Card size to fit the bigger images */
+.character {
+  width: 240px; /* Increased card width */
+  padding: 30px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  border-radius: 40px; /* Bubblier shape */
+  border: 2px solid rgba(148, 210, 189, 0.1);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* 3. Visual "Selection" feedback */
+.character.selected {
+  background: rgba(148, 210, 189, 0.2);
+  border-color: #94d2bd;
+  box-shadow: 0 0 40px rgba(148, 210, 189, 0.4);
+  transform: scale(1.05);
+}
+
+.character.selected .avatar {
+  transform: scale(1.2); /* Extra pop for the selected sprite */
+}
+.start-btn {
+  display: block;
+  margin: 50px auto;
+  padding: 18px 60px;
+  font-size: 1.4rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 900;
+
+  /* Watery Gradient */
+  background: linear-gradient(135deg, #0a9396 0%, #005f73 100%);
+  color: #e9d8a6; /* Pearl color text */
+
+  border: 2px solid #94d2bd;
+  border-radius: 100px;
+  cursor: pointer;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+  transition: all 0.3s ease;
+}
+
+.start-btn:hover {
+  background: linear-gradient(135deg, #94d2bd 0%, #0a9396 100%);
+  color: #001219;
+  box-shadow: 0 0 30px rgba(148, 210, 189, 0.6);
+  transform: translateY(-5px);
+}
+
+.start-btn:active {
+  transform: scale(0.95);
+}
+
+/* Shared High-Gloss Button Style */
+button,
+.start-btn,
+#searchButton {
+  border: 1px solid rgba(148, 210, 189, 0.4);
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3), inset 0 -3px 0 rgba(0, 18, 25, 0.2);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 800;
+  transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+  outline: none;
+}
+
+/* Specific fix for Search Button to match the Search Bar bubble */
+#searchButton {
+  background: linear-gradient(135deg, #005f73 0%, #001219 100%);
+  padding: 10px 25px;
+  border-radius: 20px;
+}
+
+#searchButton:hover {
+  background: linear-gradient(135deg, #0a9396 0%, #005f73 100%);
+  box-shadow: 0 0 15px #94d2bd;
+  color: #e9d8a6;
+}
+
+/* Enhancing the Start Button */
+.start-btn {
+  background: linear-gradient(135deg, #94d2bd 0%, #0a9396 50%, #005f73 100%);
+  color: #001219;
+  border: 2px solid #e9d8a6;
+}
+
+.start-btn:hover {
+  background: linear-gradient(135deg, #e9d8a6 0%, #94d2bd 100%);
+  color: #001219;
+  box-shadow: 0 0 30px #94d2bd;
+  letter-spacing: 3px; /* Subtle liquid expansion effect */
 }
